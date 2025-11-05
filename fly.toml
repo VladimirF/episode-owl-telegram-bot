@@ -1,0 +1,27 @@
+# Fly.io deployment configuration for Episode Owl Bot
+
+app = "episode-owl-bot"
+primary_region = "lax"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DATA_DIR = "/data"
+  LOG_LEVEL = "INFO"
+
+[mounts]
+  source = "episode_owl_data"
+  destination = "/data"
+
+[[services]]
+  internal_port = 8080
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
